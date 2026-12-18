@@ -12,6 +12,27 @@
 <section class="section" id="roadmap"><div class="section-title"><h2>Learning roadmap</h2><p>Ek time par ek skill. Har module par tap karke detailed weekly plan, videos, Notion mein saved courses aur practice exercises dekho.</p></div><div class="study-method"><div><h3>Har din ka study method</h3><p>Video dekhna learning ka sirf ek part hai. Khud se practice karna sabse zaroori hai.</p></div><div class="study-grid"><div><b>25 min</b><span>Hindi video ya lesson</span></div><div><b>45 min</b><span>Notebook / laptop par practice</span></div><div><b>15 min</b><span>Notes aur self-check</span></div></div><p class="source-hint"><strong>Notion ke sources:</strong> Aapke roadmap mein saved courses ko public course links ke saath include kiya hai. Kuch old links ke updated versions bhi diye hain. Course completion aur certificates ke rules provider par check karein.</p></div><div class="road-progress"><div><strong id="overall">0% complete</strong><span id="topicCount">0 learning tasks completed</span><span>Progress isi browser mein save hoti hai.</span></div><div class="track"><div id="overallFill"></div></div></div><div id="roadList"></div></section>
 <section class="section" id="project"><div class="section-title"><h2>Apna first project banao</h2><p>MBA background ko practical analysis se connect karo.</p></div><article class="project-card"><div class="project-copy"><span class="project-label">BEGINNER PROJECT</span><h3>Sales performance report</h3><p>Day 1 par 3 rows ka data use karo. Phir 36 sample orders wale business dataset par revenue, profit, region aur product ki performance analyze karo. Ye practice data fictional hai.</p><div class="download-links"><a href="sales-practice.csv" download class="btn">Day 1 data</a><a href="business-sales.csv" download class="btn">Business dataset (.csv)</a><a href="business-sales.sql" download class="btn">SQL practice script</a></div></div><div class="deliverables"><h4>Project mein kya banana hai</h4><ul><li>Clean Excel sheet</li><li>Sales total aur simple chart</li><li>3 clear observations</li><li>1 business recommendation (data ki limit samajhkar)</li></ul><p class="note">Baad mein isi project ko SQL aur Power BI mein repeat karo.</p></div></article><details class="project-guide"><summary>Complete project instructions & answer check</summary><div><h3>Business sales practice</h3><p>Sales quantity aur unit price multiply karo. Total cost = quantity × unit cost. Profit = revenue − total cost. Margin % = total profit ÷ total revenue × 100.</p><ol><li>CSV ko Excel mein open karo; dates, category, price aur cost ko validate karo.</li><li>Revenue aur profit columns banao. Pivot Table se region, product aur month ka total compare karo.</li><li>SQL script ko SQLite-compatible editor mein run karo; region-wise revenue query khud likho.</li><li>Power BI mein data import karke revenue, profit aur margin cards aur month trend banao.</li><li>3 insights aur 2 recommendations likho. Sample dataset chhota aur fictional hai; real business conclusion mat assume karo.</li></ol><details><summary>Apna answer verify karo</summary><div id="projectAnswers"><table class="answer-table"><tbody><tr><th>Orders</th><td>36</td></tr><tr><th>Revenue</th><td>₹88,060</td></tr><tr><th>Total cost</th><td>₹58,955</td></tr><tr><th>Gross profit</th><td>₹29,105</td></tr><tr><th>Gross margin</th><td>33.05%</td></tr><tr><th>Highest revenue region</th><td>East · ₹31,170</td></tr><tr><th>Highest revenue month</th><td>2026-01 · ₹31,100</td></tr></tbody></table></div></details></div></details></section>
 <section class="section final-section"><div class="section-title"><h2>Job ke liye next step</h2><p>Skills aur projects ready ho jaayein, tab apply karna shuru karo.</p></div><div class="job-grid"><article><b>Resume</b><p>Excel, SQL, Power BI aur apne projects mention karo.</p></article><article><b>Practice</b><p>Interview mein apne project ke insights explain karna seekho.</p></article><article><b>Apply</b><p>Junior Data Analyst, MIS Executive, Reporting Analyst aur Business Analyst roles explore karo.</p></article></div></section>
-<footer><span><b>DataLaunch</b> · Learn at your own pace</span><button id="reset">Reset progress</button></footer>
+<footer><span><b>DataLaunch</b> · Learn at your own pace</span><button id="reset">Reset progress</button></footer><p style="margin:0 0 12px;color:var(--muted);font-size:12px;line-height:1.5;">Privacy: An anonymous page-open alert is sent to the site owner. No name, email, location or learning progress is included.</p>
 </main><div id="toast" role="status"></div>
+<script>
+(function () {
+  // Anonymous, best-effort visit alert; never blocks learning or sends user details.
+  if (navigator.globalPrivacyControl === true || navigator.doNotTrack === "1") return;
+  let sent = false;
+  function notifyVisit() {
+    if (sent || document.visibilityState !== "visible") return;
+    sent = true;
+    document.removeEventListener("visibilitychange", notifyVisit);
+    fetch("https://datalaunch-visit-alert.ishtiharkhan.workers.dev/visit", {
+      method: "POST", mode: "cors", credentials: "omit",
+      referrerPolicy: "no-referrer", keepalive: true,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ event: "roadmap_opened" })
+    }).catch(function () {});
+  }
+  document.addEventListener("visibilitychange", notifyVisit);
+  if (document.prerendering) document.addEventListener("prerenderingchange", notifyVisit, { once: true });
+  else notifyVisit();
+})();
+</script>
 </body></html>
