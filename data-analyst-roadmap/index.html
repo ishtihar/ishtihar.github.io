@@ -31,11 +31,11 @@ body.gate-open>header,body.gate-open>main{visibility:hidden}
     <label class="entry-label" for="visitorName">Your name / nickname</label>
     <input id="visitorName" type="text" maxlength="60" autocomplete="off" placeholder="Enter your name" required aria-describedby="entryConsent" />
     <div class="entry-consent" id="entryConsent">
-      <label class="entry-extra" style="margin:0 0 6px;font-weight:600;"><input id="termsAgree" type="checkbox" required> I agree to share my name, approximate city/state/country, device/browser, battery (if available) and visit time with the site owner via Telegram.</label>
+      <label class="entry-extra" style="margin:0 0 6px;font-weight:600;"><input id="termsAgree" type="checkbox" required> I agree to Terms &amp; Privacy: share name, approximate location, device/browser, battery (if available) and visit time with the owner via Telegram.</label>
       <details style="font-size:12px;color:#344c76;"><summary style="cursor:pointer;font-weight:600;">Terms &amp; Privacy</summary><p style="font-size:12px;margin:7px 0 0;">This is a free learning guide. Enter only a name or nickname; do not provide your phone number or email. Location is approximate and may be inaccurate. Battery is shared only if the browser supports it. Guest entry sends no personal details, only an anonymous visit alert. No raw IP or precise GPS location is sent to Telegram. Learning progress is saved locally.</p></details>
     </div>
     <button class="entry-primary" id="namedStart" type="submit">Share name &amp; start learning</button>
-    <button class="entry-guest" id="guestStart" type="button">Continue as guest (no personal details)</button>
+    <button class="entry-guest" id="guestStart" type="button">Continue as guest</button>
     <p id="welcomeStatus" role="status"></p>
   </form>
 </div>
