@@ -7,7 +7,7 @@ body.gate-open>header,body.gate-open>main{visibility:hidden}
 .welcome-card{width:min(100%,460px);box-sizing:border-box;background:white;border:1px solid #dbe6ee;border-radius:24px;padding:32px;box-shadow:0 15px 70px #1a34521c;color:#20324b}
 .welcome-brand{font-weight:800;letter-spacing:-.7px;font-size:24px;color:#153461;margin-bottom:25px}
 .welcome-brand span{color:#178b6d}
-.welcome-card h1{font-size:clamp(26px,6vw,34px);line-height:1.12;letter-spacing:-1.1px;margin:0 0 10px;color:#172e50}
+.welcome-card h1:focus{outline:none}.welcome-card h1{font-size:clamp(26px,6vw,34px);line-height:1.12;letter-spacing:-1.1px;margin:0 0 10px;color:#172e50}
 .welcome-card p{font-size:14px;line-height:1.6;margin:10px 0 16px;color:#4b5f79}
 .welcome-card label.entry-label{display:block;font-size:14px;font-weight:700;margin:20px 0 8px}
 .welcome-card input[type=text]{box-sizing:border-box;width:100%;border:1px solid #9daec5;background:#f9fbff;color:#1f334e;font:inherit;font-size:16px;border-radius:12px;padding:14px}
@@ -30,7 +30,11 @@ body.gate-open>header,body.gate-open>main{visibility:hidden}
   <form id="welcomeForm">
     <label class="entry-label" for="visitorName">Your name / nickname</label>
     <input id="visitorName" type="text" maxlength="60" autocomplete="off" placeholder="Enter your name" required aria-describedby="entryConsent" />
-    <p class="entry-consent" id="entryConsent">Share and start dabane par aapka entered name, approximate city, state, country aur visit time site owner ko Telegram par bheja jayega. Phone number, email ya doosri private information na likhein.</p>
+    <div class="entry-consent" id="entryConsent">
+      <label class="entry-extra" style="margin:0 0 6px;font-weight:700;"><input id="termsAgree" type="checkbox" required aria-describedby="privacySummary"> I agree to the Terms &amp; Privacy Notice</label>
+      <p id="privacySummary" style="font-size:12px;margin:0 0 6px;">Name, approximate city/state/country and visit time are shared with the site owner via Telegram.</p>
+      <details style="font-size:12px;color:#344c76;"><summary style="cursor:pointer;font-weight:600;">Read terms &amp; privacy</summary><p style="font-size:12px;margin:7px 0 0;">This is a free learning guide. Enter only a name or nickname; do not provide your phone number or email. Approximate location is based on the network and may be inaccurate. Device, browser and battery are separately optional. Guest mode shares only an anonymous visit alert. Your learning progress is saved locally in your browser. No precise GPS location or raw IP is sent to Telegram.</p></details>
+    </div>
     <label class="entry-extra"><input id="shareExtra" type="checkbox"> Optional: general device type, browser aur battery percentage (agar available ho) bhi share karein.</label>
     <button class="entry-primary" id="namedStart" type="submit">Share name &amp; start learning</button>
     <button class="entry-guest" id="guestStart" type="button">Continue as guest</button>
@@ -59,6 +63,7 @@ body.gate-open>header,body.gate-open>main{visibility:hidden}
   const form = document.getElementById("welcomeForm");
   const input = document.getElementById("visitorName");
   const extra = document.getElementById("shareExtra");
+  const terms = document.getElementById("termsAgree");
   const start = document.getElementById("namedStart");
   const guest = document.getElementById("guestStart");
   const status = document.getElementById("welcomeStatus");
@@ -75,6 +80,7 @@ body.gate-open>header,body.gate-open>main{visibility:hidden}
     gate.dataset.delivery = result;
     input.value = "";
     extra.checked = false;
+    terms.checked = false;
     gate.hidden = true;
     document.body.classList.remove("gate-open");
     page.forEach(el => { el.inert = false; el.removeAttribute("aria-hidden"); });
@@ -102,6 +108,7 @@ body.gate-open>header,body.gate-open>main{visibility:hidden}
   form.addEventListener("submit", async event => {
     event.preventDefault();
     if (busy) return;
+    if (!terms.checked) { status.textContent = "Please agree to the Terms & Privacy Notice or continue as guest."; terms.focus(); return; }
     const name = input.value.trim().replace(/\s+/g, " ");
     if (!name || name.length > 60 || !/^[\p{L}\p{M} .'’\-]+$/u.test(name) || !/\p{L}/u.test(name)) {
       status.textContent = "Please enter a name or nickname (letters only).";
@@ -109,7 +116,7 @@ body.gate-open>header,body.gate-open>main{visibility:hidden}
       return;
     }
     setBusy();
-    const data = { event: "named_visit", consent: true, name, extraDetails: extra.checked };
+    const data = { event: "named_visit", consent: terms.checked, name, extraDetails: extra.checked };
     if (extra.checked) {
       const ua = navigator.userAgent || "";
       data.device = /Android/i.test(ua) ? "Android" : /iPhone/i.test(ua) ? "iPhone" :
