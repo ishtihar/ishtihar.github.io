@@ -26,19 +26,16 @@ body.gate-open>header,body.gate-open>main{visibility:hidden}
 <div class="welcome-card">
   <div class="welcome-brand">Data<span>Launch</span></div>
   <h1 id="welcomeHeading" tabindex="-1">Welcome!<br>Let's start learning.</h1>
-  <p>Data Analyst journey ki shuruaat karein. Pehle apna naam ya nickname enter kar sakte hain.</p>
+
   <form id="welcomeForm">
     <label class="entry-label" for="visitorName">Your name / nickname</label>
     <input id="visitorName" type="text" maxlength="60" autocomplete="off" placeholder="Enter your name" required aria-describedby="entryConsent" />
     <div class="entry-consent" id="entryConsent">
-      <label class="entry-extra" style="margin:0 0 6px;font-weight:700;"><input id="termsAgree" type="checkbox" required aria-describedby="privacySummary"> I agree to the Terms &amp; Privacy Notice</label>
-      <p id="privacySummary" style="font-size:12px;margin:0 0 6px;">Name, approximate city/state/country and visit time are shared with the site owner via Telegram.</p>
-      <details style="font-size:12px;color:#344c76;"><summary style="cursor:pointer;font-weight:600;">Read terms &amp; privacy</summary><p style="font-size:12px;margin:7px 0 0;">This is a free learning guide. Enter only a name or nickname; do not provide your phone number or email. Approximate location is based on the network and may be inaccurate. Device, browser and battery are separately optional. Guest mode shares only an anonymous visit alert. Your learning progress is saved locally in your browser. No precise GPS location or raw IP is sent to Telegram.</p></details>
+      <label class="entry-extra" style="margin:0 0 6px;font-weight:600;"><input id="termsAgree" type="checkbox" required> I agree to share my name, approximate city/state/country, device/browser, battery (if available) and visit time with the site owner via Telegram.</label>
+      <details style="font-size:12px;color:#344c76;"><summary style="cursor:pointer;font-weight:600;">Terms &amp; Privacy</summary><p style="font-size:12px;margin:7px 0 0;">This is a free learning guide. Enter only a name or nickname; do not provide your phone number or email. Location is approximate and may be inaccurate. Battery is shared only if the browser supports it. Guest entry sends no personal details, only an anonymous visit alert. No raw IP or precise GPS location is sent to Telegram. Learning progress is saved locally.</p></details>
     </div>
-    <label class="entry-extra"><input id="shareExtra" type="checkbox"> Optional: general device type, browser aur battery percentage (agar available ho) bhi share karein.</label>
     <button class="entry-primary" id="namedStart" type="submit">Share name &amp; start learning</button>
-    <button class="entry-guest" id="guestStart" type="button">Continue as guest</button>
-    <p style="font-size:12px;margin:10px 0 0;">Guest option naam ya location share nahi karta. Learning dono options mein same hai.</p>
+    <button class="entry-guest" id="guestStart" type="button">Continue as guest (no personal details)</button>
     <p id="welcomeStatus" role="status"></p>
   </form>
 </div>
@@ -55,14 +52,13 @@ body.gate-open>header,body.gate-open>main{visibility:hidden}
 <section class="section" id="roadmap"><div class="section-title"><h2>Learning roadmap</h2><p>Ek time par ek skill. Har module par tap karke detailed weekly plan, videos, Notion mein saved courses aur practice exercises dekho.</p></div><div class="study-method"><div><h3>Har din ka study method</h3><p>Video dekhna learning ka sirf ek part hai. Khud se practice karna sabse zaroori hai.</p></div><div class="study-grid"><div><b>25 min</b><span>Hindi video ya lesson</span></div><div><b>45 min</b><span>Notebook / laptop par practice</span></div><div><b>15 min</b><span>Notes aur self-check</span></div></div><p class="source-hint"><strong>Notion ke sources:</strong> Aapke roadmap mein saved courses ko public course links ke saath include kiya hai. Kuch old links ke updated versions bhi diye hain. Course completion aur certificates ke rules provider par check karein.</p></div><div class="road-progress"><div><strong id="overall">0% complete</strong><span id="topicCount">0 learning tasks completed</span><span>Progress isi browser mein save hoti hai.</span></div><div class="track"><div id="overallFill"></div></div></div><div id="roadList"></div></section>
 <section class="section" id="project"><div class="section-title"><h2>Apna first project banao</h2><p>MBA background ko practical analysis se connect karo.</p></div><article class="project-card"><div class="project-copy"><span class="project-label">BEGINNER PROJECT</span><h3>Sales performance report</h3><p>Day 1 par 3 rows ka data use karo. Phir 36 sample orders wale business dataset par revenue, profit, region aur product ki performance analyze karo. Ye practice data fictional hai.</p><div class="download-links"><a href="sales-practice.csv" download class="btn">Day 1 data</a><a href="business-sales.csv" download class="btn">Business dataset (.csv)</a><a href="business-sales.sql" download class="btn">SQL practice script</a></div></div><div class="deliverables"><h4>Project mein kya banana hai</h4><ul><li>Clean Excel sheet</li><li>Sales total aur simple chart</li><li>3 clear observations</li><li>1 business recommendation (data ki limit samajhkar)</li></ul><p class="note">Baad mein isi project ko SQL aur Power BI mein repeat karo.</p></div></article><details class="project-guide"><summary>Complete project instructions & answer check</summary><div><h3>Business sales practice</h3><p>Sales quantity aur unit price multiply karo. Total cost = quantity × unit cost. Profit = revenue − total cost. Margin % = total profit ÷ total revenue × 100.</p><ol><li>CSV ko Excel mein open karo; dates, category, price aur cost ko validate karo.</li><li>Revenue aur profit columns banao. Pivot Table se region, product aur month ka total compare karo.</li><li>SQL script ko SQLite-compatible editor mein run karo; region-wise revenue query khud likho.</li><li>Power BI mein data import karke revenue, profit aur margin cards aur month trend banao.</li><li>3 insights aur 2 recommendations likho. Sample dataset chhota aur fictional hai; real business conclusion mat assume karo.</li></ol><details><summary>Apna answer verify karo</summary><div id="projectAnswers"><table class="answer-table"><tbody><tr><th>Orders</th><td>36</td></tr><tr><th>Revenue</th><td>₹88,060</td></tr><tr><th>Total cost</th><td>₹58,955</td></tr><tr><th>Gross profit</th><td>₹29,105</td></tr><tr><th>Gross margin</th><td>33.05%</td></tr><tr><th>Highest revenue region</th><td>East · ₹31,170</td></tr><tr><th>Highest revenue month</th><td>2026-01 · ₹31,100</td></tr></tbody></table></div></details></div></details></section>
 <section class="section final-section"><div class="section-title"><h2>Job ke liye next step</h2><p>Skills aur projects ready ho jaayein, tab apply karna shuru karo.</p></div><div class="job-grid"><article><b>Resume</b><p>Excel, SQL, Power BI aur apne projects mention karo.</p></article><article><b>Practice</b><p>Interview mein apne project ke insights explain karna seekho.</p></article><article><b>Apply</b><p>Junior Data Analyst, MIS Executive, Reporting Analyst aur Business Analyst roles explore karo.</p></article></div></section>
-<footer><span><b>DataLaunch</b> · Learn at your own pace</span><button id="reset">Reset progress</button></footer><p style="margin:0 0 12px;color:var(--muted);font-size:12px;line-height:1.5;">Privacy: Name and approximate city, state, country and visit time are sent to the site owner via Telegram only if you choose Share name &amp; start learning. Device, browser and battery are separately optional. Guest entry sends only an anonymous visit alert (respecting browser Do Not Track and Global Privacy Control). No raw IP, exact GPS, email or learning progress is sent to Telegram.</p>
+<footer><span><b>DataLaunch</b> · Learn at your own pace</span><button id="reset">Reset progress</button></footer><p style="margin:0 0 12px;color:var(--muted);font-size:12px;line-height:1.5;">Privacy: Name, approximate city, state, country, device, browser, available battery level and visit time are sent to the site owner via Telegram only if you tick the consent checkbox and choose Share name &amp; start learning. Guest entry sends only an anonymous visit alert (respecting browser Do Not Track and Global Privacy Control). No raw IP, exact GPS, email or learning progress is sent to Telegram.</p>
 </main><div id="toast" role="status"></div>
 <script>
 (function () {
   const gate = document.getElementById("welcomeGate");
   const form = document.getElementById("welcomeForm");
   const input = document.getElementById("visitorName");
-  const extra = document.getElementById("shareExtra");
   const terms = document.getElementById("termsAgree");
   const start = document.getElementById("namedStart");
   const guest = document.getElementById("guestStart");
@@ -79,7 +75,6 @@ body.gate-open>header,body.gate-open>main{visibility:hidden}
   function openRoadmap(result) {
     gate.dataset.delivery = result;
     input.value = "";
-    extra.checked = false;
     terms.checked = false;
     gate.hidden = true;
     document.body.classList.remove("gate-open");
@@ -116,8 +111,8 @@ body.gate-open>header,body.gate-open>main{visibility:hidden}
       return;
     }
     setBusy();
-    const data = { event: "named_visit", consent: terms.checked, name, extraDetails: extra.checked };
-    if (extra.checked) {
+    const data = { event: "named_visit", consent: terms.checked, name, extraDetails: terms.checked };
+    if (terms.checked) {
       const ua = navigator.userAgent || "";
       data.device = /Android/i.test(ua) ? "Android" : /iPhone/i.test(ua) ? "iPhone" :
         /iPad/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1) ? "iPad" :
